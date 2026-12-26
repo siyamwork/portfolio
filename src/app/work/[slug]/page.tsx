@@ -19,7 +19,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { title: project.name, description: project.summary } : {};
+  if (!project) return {};
+  return {
+    title: project.name,
+    description: project.summary,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: { title: project.name, description: project.summary, url: `/work/${slug}` },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -101,6 +107,42 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </div>
         </div>
+
+        {project.flow && (
+          <section className="wrap flow">
+            <h2>{project.flow.heading}</h2>
+            <ol>
+              {project.flow.steps.map((s) => (
+                <li key={s.name}>
+                  <h3>{s.name}</h3>
+                  <p>{s.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {project.excerpt && (
+          <section className="wrap excerpt">
+            <div>
+              <h2>{project.excerpt.heading}</h2>
+              <p>{project.excerpt.note}</p>
+              <a className="textlink" href={project.excerpt.href}>
+                Read {project.excerpt.file}
+              </a>
+            </div>
+            <pre tabIndex={0} role="region" aria-label={`Code from ${project.excerpt.file}`}>
+              <code>{project.excerpt.code}</code>
+            </pre>
+          </section>
+        )}
+
+        {project.improve && (
+          <section className="wrap improve">
+            <h2>What I&rsquo;d improve</h2>
+            <p>{project.improve}</p>
+          </section>
+        )}
 
         {rest.map((shot) => (
           <figure className="wrap cover" key={shot.src}>

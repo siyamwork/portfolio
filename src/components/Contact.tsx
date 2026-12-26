@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { CopyEmail } from "@/components/CopyEmail";
 import { Stretch } from "@/components/Stretch";
 import { site } from "@/lib/site";
 
@@ -11,6 +13,7 @@ export function Contact() {
           {site.email && (
             <li className="email">
               <a href={`mailto:${site.email}`}>{site.email}</a>
+              <CopyEmail email={site.email} />
             </li>
           )}
           <li>
@@ -21,12 +24,15 @@ export function Contact() {
           </li>
           {site.resume && (
             <li>
-              <a href={site.resume}>Résumé</a>
+              <Link href={site.resume}>Résumé</Link>
             </li>
           )}
         </ul>
         <p className="sign">
-          {site.name}, {site.location}
+          <span>
+            {site.name}, {site.location}
+          </span>
+          <a href={site.source}>Source code for this site</a>
         </p>
       </div>
     </footer>

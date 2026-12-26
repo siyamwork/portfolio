@@ -6,8 +6,23 @@ import { useEffect, useRef } from "react";
 const TIE_CENTER = 0.534;
 const TIE_WIDTH = 0.155;
 
-const LENGTH_STEPS = 220;
-const WIDTH_STEPS = 14;
+/** Resolves once the page has loaded and the browser has a free moment. */
+const pageSettled = () =>
+  new Promise<void>((resolve) => {
+    const whenIdle = () =>
+      "requestIdleCallback" in window
+        ? requestIdleCallback(() => resolve(), { timeout: 1500 })
+        : setTimeout(resolve, 200);
+    if (document.readyState === "complete") whenIdle();
+    else addEventListener("load", whenIdle, { once: true });
+  });
+
+/** On phones the ribbon starts below the first screen, so its code waits for a scroll. */
+const ribbonNeeded = (anchor: HTMLElement) =>
+  new Promise<void>((resolve) => {
+    if (anchor.getBoundingClientRect().bottom < innerHeight - 40) resolve();
+    else addEventListener("scroll", () => resolve(), { once: true, passive: true });
+  });
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a: number, b: number, v: number) => {
@@ -91,11 +106,16 @@ export function Ribbon({ anchorId }: { anchorId: string }) {
     let cleanup = () => {};
 
     const setup = async () => {
-      const THREE = await import("three");
+      await pageSettled();
+      if (cancelled) return;
       const canvas = ref.current;
       const host = canvas?.parentElement;
       const anchor = document.getElementById(anchorId);
-      if (cancelled || !canvas || !host || !anchor) return;
+      if (!anchor) return;
+      await ribbonNeeded(anchor);
+      if (cancelled) return;
+      const THREE = await import("@/components/ribbon-three");
+      if (cancelled || !canvas || !host) return;
 
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
@@ -103,6 +123,12 @@ export function Ribbon({ anchorId }: { anchorId: string }) {
       } catch {
         return; // No WebGL: the page works without the ribbon.
       }
+
+      // Phones draw a short, narrow ribbon, so a coarser cloth looks the same.
+      const small = matchMedia("(max-width: 800px)").matches;
+      const LENGTH_STEPS = small ? 80 : 220;
+      const WIDTH_STEPS = small ? 6 : 14;
+      const maxRatio = small ? 1.5 : 2;
 
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const scene = new THREE.Scene();
@@ -160,7 +186,9 @@ export function Ribbon({ anchorId }: { anchorId: string }) {
       const light = { x: 0, y: 0 };
 
       const point = (s: number) => {
-        const reach = (end.y - start.y) * 0.95;
+        const drop = end.y - start.y;
+        // Wide sweeps need long handles; a near-vertical drop would bunch up with them.
+        const reach = drop * (0.35 + 0.6 * clamp(Math.abs(end.x - start.x) / drop));
         const u = 1 - s;
         const a = u * u * u;
         const b = 3 * u * u * s;
@@ -177,7 +205,7 @@ export function Ribbon({ anchorId }: { anchorId: string }) {
         const a = anchor.getBoundingClientRect();
         W = h.width;
         H = h.height;
-        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxRatio));
         renderer.setSize(W, H, false);
         camera.right = W;
         camera.bottom = -H;
@@ -197,7 +225,7 @@ export function Ribbon({ anchorId }: { anchorId: string }) {
           prev = p;
         }
         uniforms.uLength.value = length;
-        room = smooth(420, 620, length);
+        room = smooth(560, 760, length);
         uniforms.uHalf.value = w0;
         if (!pointer.seen) {
           light.x = pointer.x = W * 0.45;
@@ -254,7 +282,7 @@ export function Ribbon({ anchorId }: { anchorId: string }) {
         last = now;
         age += dt;
         time += dt * (0.25 + energy);
-        energy *= Math.exp(-dt * 0.4);
+        energy *= Math.exp(-dt * (small ? 0.9 : 0.4));
         pointer.push *= Math.exp(-dt * 2.4);
         light.x += (pointer.x - light.x) * 0.08;
         light.y += (pointer.y - light.y) * 0.08;

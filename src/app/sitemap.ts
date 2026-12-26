@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url },
+    { url: `${site.url}${site.resume}` },
     ...projects.map((p) => ({ url: `${site.url}/work/${p.slug}` })),
   ];
 }

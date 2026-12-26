@@ -12,6 +12,12 @@ export type Project = {
   live?: string;
   code?: string;
   sections: { heading: string; body: string }[];
+  /** The main path through the product or the code, in order. */
+  flow?: { heading: string; steps: { name: string; detail: string }[] };
+  /** A short excerpt from the public source. */
+  excerpt?: { heading: string; note: string; file: string; href: string; code: string };
+  /** An honest look at what the current version leaves open. */
+  improve?: string;
   facts: { label: string; value: string }[];
 };
 
@@ -58,7 +64,17 @@ export const projects: Project[] = [
     facts: [
       { label: "Roles", value: "Customer, staff, rider, admin" },
       { label: "Payment", value: "Cash on delivery" },
+      { label: "Status", value: "Live, with demo accounts" },
     ],
+    flow: {
+      heading: "From search to doorstep",
+      steps: [
+        { name: "Find", detail: "A shopper searches or filters the catalog and fills a cart." },
+        { name: "Order", detail: "They give an address, choose cash on delivery and get an order code." },
+        { name: "Prepare", detail: "Staff pick the order up at the order desk." },
+        { name: "Deliver", detail: "A rider takes the parcel while the shopper follows it with the code." },
+      ],
+    },
   },
   {
     slug: "vangari",
@@ -104,7 +120,17 @@ export const projects: Project[] = [
     facts: [
       { label: "Roles", value: "Seller, company, admin" },
       { label: "Languages", value: "Bangla and English" },
+      { label: "Status", value: "Live, with sample listings" },
     ],
+    flow: {
+      heading: "From listing to payment",
+      steps: [
+        { name: "List", detail: "The seller picks materials, estimates the weight and sees a price range." },
+        { name: "Compare", detail: "Companies quote for each item. The full address stays hidden." },
+        { name: "Collect", detail: "The chosen company sends a driver whose name and vehicle are already known." },
+        { name: "Confirm", detail: "The scrap is weighed, and the seller confirms the weight and the money." },
+      ],
+    },
   },
   {
     slug: "digital-healthcare",
@@ -171,6 +197,36 @@ export const projects: Project[] = [
       { label: "Modules", value: "9" },
       { label: "Type", value: "Back end" },
     ],
+    flow: {
+      heading: "The path of a request",
+      steps: [
+        { name: "Route", detail: "Matches the address and picks the schema for that request." },
+        { name: "Validate", detail: "Zod checks the body, query, params and cookies." },
+        { name: "Service", detail: "The controller hands over to a service, which holds the rules." },
+        { name: "Respond", detail: "Success or failure, the reply always has the same shape." },
+      ],
+    },
+    excerpt: {
+      heading: "Two records or none",
+      note: "Shortened from the function that creates a student.",
+      file: "user.service.ts",
+      href: `${gh("university-management-auth-service")}/blob/main/src/app/modules/user/user.service.ts`,
+      code: `const session = await mongoose.startSession();
+try {
+  session.startTransaction();
+
+  const newStudent = await Student.create([student], { session });
+  user.student = newStudent[0]._id;
+  const newUser = await User.create([user], { session });
+
+  await session.commitTransaction();
+} catch (error) {
+  await session.abortTransaction();
+  throw error;
+}`,
+    },
+    improve:
+      "The next ID comes from reading the newest account and adding one. If two people sign up at the same moment, both can get the same number. The unique index rejects the second one, so no data is damaged, but that person has to try again. A counter that MongoDB increments atomically would fix it, and I would add automated tests around that case first.",
   },
 ];
 

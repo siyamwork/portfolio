@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Builds } from "@/components/Builds";
 import { Contact } from "@/components/Contact";
 import { Ribbon } from "@/components/Ribbon";
@@ -7,7 +9,10 @@ import { Sorter } from "@/components/Sorter";
 import { Stage } from "@/components/Stage";
 import { Stretch } from "@/components/Stretch";
 import { featured } from "@/lib/projects";
+import { skills, solved, solvedTotal } from "@/lib/resume";
 import { site } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const experience = [
   { when: "Now", what: `Software engineer at ${site.company}.` },
@@ -16,13 +21,6 @@ const experience = [
   { when: "2022", what: "A doctor booking site in React and Express, and C++ problem solving." },
   { when: "2021", what: "JavaScript, React, Firebase, Express and MongoDB." },
   { when: "2020", what: "First websites, in HTML and CSS." },
-];
-
-const skills = [
-  { area: "Back end", items: "Java, Spring Boot, Node.js, Express, REST APIs" },
-  { area: "Front end", items: "TypeScript, JavaScript, React, Next.js, Redux Toolkit, Tailwind CSS" },
-  { area: "Data and sign-in", items: "MongoDB, Mongoose, Zod, JWT, Firebase Auth" },
-  { area: "Tools", items: "Git, GitHub, Vercel, Render, Three.js" },
 ];
 
 const person = {
@@ -58,6 +56,9 @@ export default function Home() {
               <a className="button" href="#work">
                 See my projects
               </a>
+              <Link className="textlink" href={site.resume}>
+                Résumé
+              </Link>
               <a className="textlink" href={`mailto:${site.email}`}>
                 Email me
               </a>
@@ -107,22 +108,16 @@ export default function Home() {
           <div>
             <h2>Problem solving</h2>
             <p>
-              I&rsquo;ve solved 122 problems in C++ on three practice sites, and every solution
+              I&rsquo;ve solved {solvedTotal} problems in C++ on three practice sites, and every solution
               is on GitHub. Pick a sorting method to watch it work.
             </p>
             <ul className="judges">
-              <li>
-                <a href={`${site.github}/codeforces-contest-solution`}>Codeforces</a>
-                <span>93</span>
-              </li>
-              <li>
-                <a href={`${site.github}/dimikoj-solution`}>Dimik OJ</a>
-                <span>22</span>
-              </li>
-              <li>
-                <a href={`${site.github}/lightOJ_solution`}>LightOJ</a>
-                <span>7</span>
-              </li>
+              {solved.map((s) => (
+                <li key={s.judge}>
+                  <a href={s.href}>{s.judge}</a>
+                  <span>{s.count}</span>
+                </li>
+              ))}
             </ul>
           </div>
           <Sorter />

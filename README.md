@@ -7,14 +7,22 @@ npm install
 npm run dev     # http://localhost:3000
 npm run build
 npm run lint
+npm run typecheck
+npm test        # needs a build first; checks pages, links and accessibility
+npm run resume  # needs a build first; prints /resume to the PDF in public/
 ```
+
+`npm test` and `npm run resume` use Playwright's browser (`npx playwright install chromium`),
+or your own Chrome with `BROWSER_CHANNEL=chrome`. CI runs lint, types, build and tests on
+every push.
 
 ## Where to change things
 
 | What | File |
 | --- | --- |
-| Name, job, links, email, résumé | `src/lib/site.ts` |
+| Name, job, links, email | `src/lib/site.ts` |
 | Projects and case studies | `src/lib/projects.ts` |
+| Résumé, skills, jobs, education | `src/lib/resume.ts` |
 | Timeline and home page copy | `src/app/page.tsx` |
 | Colours, type and layout | `src/app/globals.css` |
 | The 3D tie | `src/components/Ribbon.tsx` |
