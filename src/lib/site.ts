@@ -14,5 +14,5 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   description:
-    "Yakub Siyam is a software engineer at Amromed LLC in Dhaka. Healthcare interfaces, and back ends in TypeScript and in Java with Spring Boot.",
+    "Yakub Siyam is a software engineer at Amromed LLC in Dhaka. He builds with Java, Spring Boot, TypeScript and Next.js.",
 };

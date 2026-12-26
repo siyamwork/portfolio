@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, ViewTransition, type CSSProperties } from "react";
 import { Builds } from "@/components/Builds";
 import { Contact } from "@/components/Contact";
 import { IdMaker } from "@/components/IdMaker";
 import { Ribbon } from "@/components/Ribbon";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Sorter } from "@/components/Sorter";
+import { Stage } from "@/components/Stage";
 import { Stretch } from "@/components/Stretch";
-import { healthcare, universityApi } from "@/lib/projects";
+import { healthcare, products, universityApi } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 const path = [
@@ -16,6 +16,7 @@ const path = [
   { when: "2021", what: "JavaScript, then React, Firebase, Express and MongoDB." },
   { when: "2022", what: "Healthcare interfaces, with C++ problems on the side." },
   { when: "2023", what: "TypeScript on both ends, Redux Toolkit and Next.js." },
+  { when: "2026", what: "Vangari and SureDeal4u, with Java and Spring Boot." },
   { when: "Now", what: `${site.role} at ${site.company}.` },
 ];
 
@@ -30,8 +31,8 @@ export default function Home() {
             <Stretch as="h1" lines={["I just like", "to build", "things."]} />
             <p className="lede">
               I&rsquo;m {site.name}, a software engineer at {site.company} in Dhaka. My
-              projects include insurance forms, clinic dashboards and doctor booking, and
-              I write back ends in TypeScript and in Java with Spring Boot.
+              latest projects are a scrap marketplace and an online store, both built on
+              Java and Spring Boot.
             </p>
             <p className="actions">
               <a className="button" href="#work">
@@ -57,7 +58,19 @@ export default function Home() {
         <Ribbon anchorId="portrait" />
       </section>
 
-      <section className="api" id="work" data-progress="enter">
+      <section className="products" id="work" data-progress="enter">
+        <div className="wrap">
+          <h2>Two live products, with Java and Spring Boot underneath</h2>
+          <Stage projects={products} light />
+        </div>
+      </section>
+
+      <section className="care wrap">
+        <h2>Software for the paperwork side of healthcare</h2>
+        <Stage projects={healthcare} />
+      </section>
+
+      <section className="api">
         <div className="wrap">
           <div className="api-head">
             <h2>Every account gets an ID you can read out loud</h2>
@@ -74,47 +87,6 @@ export default function Home() {
             </div>
           </div>
           <IdMaker />
-        </div>
-      </section>
-
-      <section className="care wrap">
-        <h2>Software for the paperwork side of healthcare</h2>
-        <div className="stage">
-          {healthcare.map((p, i) => (
-            <Fragment key={p.slug}>
-              <figure
-                className="shot"
-                data-progress={i ? "enter" : undefined}
-                data-progress-for={i ? p.slug : undefined}
-                style={{ "--z": i } as CSSProperties}
-              >
-                <ViewTransition name={`shot-${p.slug}`} share="morph" default="none">
-                  <Image
-                    src={p.shots[0].src}
-                    alt={p.shots[0].alt}
-                    width={2160}
-                    height={1350}
-                    sizes="(max-width: 900px) 92vw, 60vw"
-                  />
-                </ViewTransition>
-              </figure>
-              <article id={p.slug} style={{ "--row": i + 1 } as CSSProperties}>
-                <h3>{p.name}</h3>
-                <p>{p.summary}</p>
-                <p className="stack">{p.stack.join(", ")}</p>
-                <p className="actions">
-                  <Link className="button" href={`/work/${p.slug}`}>
-                    Read more<span className="sr-only"> about {p.name}</span>
-                  </Link>
-                  {p.live && (
-                    <a className="textlink" href={p.live}>
-                      Open it<span className="sr-only">: {p.name}</span>
-                    </a>
-                  )}
-                </p>
-              </article>
-            </Fragment>
-          ))}
         </div>
       </section>
 
@@ -153,10 +125,6 @@ export default function Home() {
 
       <section className="wrap about" id="about">
         <h2>How I got here</h2>
-        <p className="lede">
-          I&rsquo;ve also worked on <strong>SureDeal4u</strong> and <strong>Vabgari</strong>.
-          My back-end tools are Java and Spring Boot, plus Node.js and Express.
-        </p>
         <ol className="path">
           {path.map((step) => (
             <li key={step.when} data-progress="focus">

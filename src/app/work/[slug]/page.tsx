@@ -43,9 +43,11 @@ export default async function ProjectPage({ params }: Props) {
                   Open the live site
                 </a>
               )}
-              <a className={project.live ? "textlink" : "button"} href={project.code}>
-                View the source
-              </a>
+              {project.code && (
+                <a className={project.live ? "textlink" : "button"} href={project.code}>
+                  View the source
+                </a>
+              )}
             </p>
           </div>
         </div>
@@ -65,7 +67,7 @@ export default async function ProjectPage({ params }: Props) {
           </figure>
         ) : (
           project.slug === universityApi.slug && (
-            <div className="api flat">
+            <div className="api">
               <div className="wrap">
                 <IdMaker />
               </div>

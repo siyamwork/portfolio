@@ -8,7 +8,7 @@ export type Project = {
   stack: string[];
   shots: Shot[];
   live?: string;
-  code: string;
+  code?: string;
   sections: { heading: string; body: string }[];
   facts: { label: string; value: string }[];
 };
@@ -16,6 +16,84 @@ export type Project = {
 const gh = (repo: string) => `https://github.com/yakubsiyam/${repo}`;
 
 export const projects: Project[] = [
+  {
+    slug: "vangari",
+    name: "Vangari",
+    year: "2026",
+    summary:
+      "A marketplace for selling household and factory scrap in Bangladesh. Sellers list it, companies make offers, and the one they choose comes to collect.",
+    stack: ["Java", "Spring Boot", "Next.js"],
+    shots: [
+      {
+        src: "/work/vangari.webp",
+        alt: "Vangari home page with a hanging scale weighing 20 kg of iron and a cash memo estimating its price",
+      },
+      {
+        src: "/work/vangari-rates.webp",
+        alt: "Iron and steel rate page listing published prices, their dates and their sources",
+      },
+    ],
+    live: "https://vangaribd.vercel.app/",
+    sections: [
+      {
+        heading: "The price comes first",
+        body: "The home page is a scale. Pick what you have from 12 kinds of scrap, set the weight, and the needle moves while a cash memo works out what it should fetch at today's rates.",
+      },
+      {
+        heading: "From offer to payment",
+        body: "Companies quote a price for each item. The seller's full address stays hidden until they choose one, and they see the driver's name, phone and vehicle number before anyone arrives. The sale closes only when the seller confirms the weight and the money.",
+      },
+      {
+        heading: "Rates you can check",
+        body: "Every material has a page showing the guide range next to published prices, each with its source and date.",
+      },
+      {
+        heading: "Bangla first",
+        body: "The site opens in Bangla, numerals included, and switches to English with one tap.",
+      },
+    ],
+    facts: [
+      { label: "Roles", value: "Seller, company, admin" },
+      { label: "Languages", value: "Bangla and English" },
+    ],
+  },
+  {
+    slug: "suredeal4u",
+    name: "SureDeal4u",
+    year: "2026",
+    summary:
+      "An online store for Bangladesh, with coupons, cash on delivery and order tracking from checkout to the door.",
+    stack: ["Java", "Spring Boot", "Next.js"],
+    shots: [
+      {
+        src: "/work/suredeal.webp",
+        alt: "SureDeal4u home page with the headline Real deals you can be sure of",
+      },
+      {
+        src: "/work/suredeal-products.webp",
+        alt: "Electronics category with filters on the left and a grid of phones and headphones",
+      },
+    ],
+    live: "https://suredeal4u.vercel.app/",
+    sections: [
+      {
+        heading: "Finding the right thing",
+        body: "Shoppers can search, browse by category, or narrow the catalog by type, brand, price, rating and stock. They can also save products to a wishlist and compare similar ones side by side.",
+      },
+      {
+        heading: "One order, four roles",
+        body: "Customers order and follow the parcel with an order code. Staff work the order desk, riders handle deliveries, and admins have full access. Each role has a demo account on the sign-in page.",
+      },
+      {
+        heading: "How it fits together",
+        body: "A Next.js storefront talks to a Spring Boot API, which handles the catalog, offers and orders, and keeps everything private behind sign-in.",
+      },
+    ],
+    facts: [
+      { label: "Roles", value: "Customer, staff, rider, admin" },
+      { label: "Payment", value: "Cash on delivery" },
+    ],
+  },
   {
     slug: "insurance-credentialing-form",
     name: "Insurance credentialing form",
@@ -152,8 +230,9 @@ export const projects: Project[] = [
   },
 ];
 
-export const healthcare = projects.slice(0, 3);
-export const universityApi = projects[3];
+export const products = projects.slice(0, 2);
+export const healthcare = projects.slice(2, 5);
+export const universityApi = projects[5];
 
 export type Build = {
   name: string;

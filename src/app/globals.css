@@ -64,6 +64,7 @@ fieldset {
   outline-offset: 3px;
 }
 .api :focus-visible,
+.products :focus-visible,
 .contact :focus-visible {
   outline-color: #fff;
 }
@@ -270,14 +271,14 @@ p {
 }
 
 /* The ribbon lands here and widens into the full section as you scroll. */
-.api {
+.products {
   margin-top: -1px;
   --t: calc((1 - var(--p)) * 9rem);
   --half: calc(var(--ribbon-half) * 1px);
   --at: calc(var(--ribbon-x) * 100%);
   background: var(--cobalt);
   color: #fff;
-  padding: 9.5rem 0 6rem;
+  padding: 9.5rem 0 0;
   clip-path: polygon(
     calc(var(--at) - var(--half)) 0,
     calc(var(--at) + var(--half)) 0,
@@ -287,11 +288,21 @@ p {
     0 var(--t)
   );
 }
-.api[data-done],
-.api.flat {
+.products[data-done] {
   clip-path: none;
 }
-.api.flat {
+.products h2 {
+  max-width: 14em;
+}
+.products .stage .stack {
+  color: #d5e3ff;
+}
+.api {
+  background: var(--cobalt);
+  color: #fff;
+  padding: 6rem 0;
+}
+.case .api {
   padding: 4rem 0;
 }
 .api-head {
@@ -309,7 +320,7 @@ p {
   gap: 0 clamp(0.75rem, 2.5vw, 2.5rem);
   margin-top: 3.5rem;
 }
-.flat .id {
+.case .id {
   margin-top: 0;
 }
 .part {
@@ -456,7 +467,7 @@ fieldset .segments {
   --h: min(38vw, 32rem);
   --w: 64px;
   grid-column: 2;
-  grid-row: 1 / 4;
+  grid-row: 1 / span var(--rows);
   position: sticky;
   top: calc(50vh - var(--h) / 2);
   align-self: start;
@@ -485,7 +496,7 @@ fieldset .segments {
 
 /* Smaller builds */
 .more {
-  padding-top: 7rem;
+  padding-top: 8rem;
 }
 .builds ul {
   margin-top: 2.5rem;
@@ -801,7 +812,7 @@ fieldset .segments {
     margin-top: 0;
   }
   .more {
-    padding: 1rem 0 5rem;
+    padding: 5rem 0;
   }
   .about {
     padding-block: 5rem;
@@ -842,7 +853,7 @@ fieldset .segments {
     transition-duration: 0s !important;
     transition-delay: 0s !important;
   }
-  .api {
+  .products {
     clip-path: none;
   }
   .shot[data-progress] {
