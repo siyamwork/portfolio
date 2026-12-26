@@ -22,8 +22,8 @@ export const jobs: {
   when?: string;
   points?: string[];
 }[] = [
-  { title: "Software engineer", company: site.company, when: "Present" },
-  { title: "JavaScript full-stack developer", company: "Waiterio LLC", place: "London" },
+  { title: "Software engineer", company: site.company, when: "Aug 2022 – Present" },
+  { title: "JavaScript full-stack developer", company: "Waiterio LLC", place: "London", when: "Dec 2021 – Aug 2022" },
 ];
 
 /** Leave empty to hide the section. */
