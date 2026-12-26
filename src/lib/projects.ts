@@ -95,40 +95,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "insurance-credentialing-form",
-    name: "Insurance credentialing form",
-    year: "2022",
-    summary:
-      "The paperwork a medical practice completes to enrol with insurers, turned into a five-step web form for Amromed.",
-    stack: ["JavaScript", "jQuery", "Bootstrap", "Canvas"],
-    shots: [
-      {
-        src: "/work/form.webp",
-        alt: "First step of the Amromed insurance credentialing form, asking for practice information",
-      },
-      {
-        src: "/work/form-sign.webp",
-        alt: "Fourth step of the form, where the provider signs an authorization",
-      },
-    ],
-    live: "https://yakubsiyam.github.io/multi-stepper-form/",
-    code: gh("multi-stepper-form"),
-    sections: [
-      {
-        heading: "The job",
-        body: "Credentialing asks a provider for a lot: practice details, provider details, a long confidential questionnaire, a signature and a payment. On one page that is overwhelming, so the form is split into five steps with a progress bar that shows what is done and what is left.",
-      },
-      {
-        heading: "Signing on screen",
-        body: "The authorization step needs a real signature. Providers can draw one on a canvas or upload an image of it, and clear it to try again.",
-      },
-    ],
-    facts: [
-      { label: "Steps", value: "5" },
-      { label: "Made for", value: "Amromed LLC" },
-    ],
-  },
-  {
     slug: "therapy-center-dashboard",
     name: "Therapy center dashboard",
     year: "2022",
@@ -231,8 +197,8 @@ export const projects: Project[] = [
 ];
 
 export const products = projects.slice(0, 2);
-export const healthcare = projects.slice(2, 5);
-export const universityApi = projects[5];
+export const healthcare = projects.slice(2, 4);
+export const universityApi = projects[4];
 
 export type Build = {
   name: string;
@@ -275,21 +241,5 @@ export const builds: Build[] = [
     href: gh("light-house-client"),
     linkText: "Source",
     preview: "/work/light.webp",
-  },
-  {
-    name: "Titan Fitness Club",
-    year: "2021",
-    what: "A gym site built with React.",
-    href: gh("titan-fitness-club"),
-    linkText: "Source",
-    preview: "/work/titan.webp",
-  },
-  {
-    name: "Honda CBR",
-    year: "2021",
-    what: "A product page in HTML and CSS.",
-    href: "https://yakubsiyam.github.io/honda-cbr/",
-    linkText: "Live site",
-    preview: "/work/honda.webp",
   },
 ];

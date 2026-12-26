@@ -11,35 +11,57 @@ import { Stretch } from "@/components/Stretch";
 import { healthcare, products, universityApi } from "@/lib/projects";
 import { site } from "@/lib/site";
 
-const path = [
+const experience = [
+  { when: "Now", what: `Software engineer at ${site.company}.` },
+  { when: "2026", what: "Built Vangari and SureDeal4u with Java, Spring Boot and Next.js." },
+  { when: "2023", what: "Moved to TypeScript on both ends, with Redux Toolkit and Next.js." },
+  { when: "2022", what: "Healthcare interfaces in React, and C++ problem solving." },
+  { when: "2021", what: "JavaScript, React, Firebase, Express and MongoDB." },
   { when: "2020", what: "First websites, in HTML and CSS." },
-  { when: "2021", what: "JavaScript, then React, Firebase, Express and MongoDB." },
-  { when: "2022", what: "Healthcare interfaces, with C++ problems on the side." },
-  { when: "2023", what: "TypeScript on both ends, Redux Toolkit and Next.js." },
-  { when: "2026", what: "Vangari and SureDeal4u, with Java and Spring Boot." },
-  { when: "Now", what: `${site.role} at ${site.company}.` },
 ];
+
+const skills = [
+  { area: "Back end", items: "Java, Spring Boot, Node.js, Express, REST APIs" },
+  { area: "Front end", items: "TypeScript, JavaScript, React, Next.js, Redux Toolkit, Tailwind CSS" },
+  { area: "Data and sign-in", items: "MongoDB, Mongoose, Zod, JWT, Firebase Auth" },
+  { area: "Tools", items: "Git, GitHub, Vercel, Render, Three.js" },
+];
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  worksFor: { "@type": "Organization", name: site.company },
+  address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
+  url: site.url,
+  sameAs: [site.github, site.x],
+};
 
 export default function Home() {
   return (
     <main id="main">
       <ScrollProgress />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      />
 
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <Stretch as="h1" lines={["I just like", "to build", "things."]} />
+            <Stretch as="h1" lines={["I build products", "from the API", "to the screen."]} />
             <p className="lede">
-              I&rsquo;m {site.name}, a software engineer at {site.company} in Dhaka. My
-              latest projects are a scrap marketplace and an online store, both built on
-              Java and Spring Boot.
+              I&rsquo;m {site.name}, a full-stack software engineer in Dhaka. I work with
+              Java and Spring Boot on the server, and TypeScript and Next.js in the
+              browser.
             </p>
             <p className="actions">
               <a className="button" href="#work">
                 See the work
               </a>
-              <a className="textlink" href={site.github}>
-                GitHub profile
+              <a className="textlink" href={`mailto:${site.email}`}>
+                Email me
               </a>
             </p>
           </div>
@@ -66,7 +88,7 @@ export default function Home() {
       </section>
 
       <section className="care wrap">
-        <h2>Software for the paperwork side of healthcare</h2>
+        <h2>Tools for clinics and their patients</h2>
         <Stage projects={healthcare} />
       </section>
 
@@ -93,6 +115,18 @@ export default function Home() {
       <section className="wrap more">
         <h2>Smaller builds</h2>
         <Builds />
+      </section>
+
+      <section className="wrap skills" id="skills">
+        <h2>What I work with</h2>
+        <dl>
+          {skills.map((s) => (
+            <div key={s.area}>
+              <dt>{s.area}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="practice">
@@ -124,9 +158,9 @@ export default function Home() {
       </section>
 
       <section className="wrap about" id="about">
-        <h2>How I got here</h2>
+        <h2>Experience</h2>
         <ol className="path">
-          {path.map((step) => (
+          {experience.map((step) => (
             <li key={step.when} data-progress="focus">
               <span className="when">{step.when}</span>
               <span className="what">{step.what}</span>

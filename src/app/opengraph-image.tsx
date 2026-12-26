@@ -15,7 +15,7 @@ export default async function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, paddingLeft: 80 }}>
           <div style={{ fontSize: 92, lineHeight: 1, letterSpacing: -3 }}>{site.name}</div>
           <div style={{ fontSize: 36, marginTop: 28, color: "#4b5578" }}>
-            {`Software engineer at ${site.company}`}
+            {site.role}
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -5,26 +5,27 @@ export function Contact() {
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
-        <Stretch lines={["Tell me what", "you’re building."]} />
+        <Stretch lines={["Let’s work", "together."]} />
+        <p className="lede">Hiring, or have a product to build? Email is the quickest way to reach me.</p>
         <ul>
           {site.email && (
-            <li>
-              <a href={`mailto:${site.email}`}>Email me</a>
+            <li className="email">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
             </li>
           )}
           <li>
-            <a href={site.x}>Message me on X</a>
+            <a href={site.x}>X</a>
           </li>
           <li>
-            <a href={site.github}>Find me on GitHub</a>
+            <a href={site.github}>GitHub</a>
           </li>
           {site.resume && (
             <li>
-              <a href={site.resume}>Download my résumé</a>
+              <a href={site.resume}>Résumé</a>
             </li>
           )}
         </ul>
-        <p>
+        <p className="sign">
           {site.name}, {site.location}
         </p>
       </div>

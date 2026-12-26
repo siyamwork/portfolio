@@ -225,6 +225,9 @@ p {
 .hero .lede {
   margin-top: 2rem;
 }
+.hero .stretch {
+  font-size: clamp(2rem, 6.3vw, 6rem);
+}
 .portrait {
   width: 100%;
 }
@@ -574,6 +577,32 @@ fieldset .segments {
   }
 }
 
+/* Skills */
+.skills {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: 2rem 4rem;
+  padding-top: 8rem;
+}
+.skills dl {
+  border-top: 2px solid var(--ink);
+}
+.skills dl > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.skills dt {
+  color: var(--muted);
+}
+.skills dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
 /* C++ practice */
 .practice {
   margin-top: 8rem;
@@ -682,8 +711,18 @@ fieldset .segments {
 .contact ul a:hover {
   text-underline-offset: 0.45em;
 }
-.contact p {
-  margin-top: 6rem;
+.contact .lede {
+  margin-top: 1.75rem;
+}
+.contact .email {
+  flex-basis: 100%;
+}
+.contact ul .email a {
+  font-size: clamp(1.25rem, 3.4vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+.contact .sign {
+  margin-top: 5rem;
 }
 
 /* Project pages */
@@ -767,6 +806,11 @@ fieldset .segments {
 }
 
 @media (max-width: 900px) {
+  .skills {
+    padding-block: 0 5rem;
+  }
+  .skills,
+  .skills dl > div,
   .api-head,
   .practice-grid,
   .case-head,
@@ -828,6 +872,9 @@ fieldset .segments {
   }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .hero .stretch {
+    font-size: min(10.4vw, 4.5rem);
   }
   .portrait {
     width: min(66vw, 20rem);
