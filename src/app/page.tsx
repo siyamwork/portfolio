@@ -1,0 +1,141 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Builds } from "@/components/Builds";
+import { Contact } from "@/components/Contact";
+import { IdMaker } from "@/components/IdMaker";
+import { Ribbon } from "@/components/Ribbon";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { Sorter } from "@/components/Sorter";
+import { Stage } from "@/components/Stage";
+import { Stretch } from "@/components/Stretch";
+import { healthcare, products, universityApi } from "@/lib/projects";
+import { site } from "@/lib/site";
+
+const path = [
+  { when: "2020", what: "First websites, in HTML and CSS." },
+  { when: "2021", what: "JavaScript, then React, Firebase, Express and MongoDB." },
+  { when: "2022", what: "Healthcare interfaces, with C++ problems on the side." },
+  { when: "2023", what: "TypeScript on both ends, Redux Toolkit and Next.js." },
+  { when: "2026", what: "Vangari and SureDeal4u, with Java and Spring Boot." },
+  { when: "Now", what: `${site.role} at ${site.company}.` },
+];
+
+export default function Home() {
+  return (
+    <main id="main">
+      <ScrollProgress />
+
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <Stretch as="h1" lines={["I just like", "to build", "things."]} />
+            <p className="lede">
+              I&rsquo;m {site.name}, a software engineer at {site.company} in Dhaka. My
+              latest projects are a scrap marketplace and an online store, both built on
+              Java and Spring Boot.
+            </p>
+            <p className="actions">
+              <a className="button" href="#work">
+                See the work
+              </a>
+              <a className="textlink" href={site.github}>
+                GitHub profile
+              </a>
+            </p>
+          </div>
+          <Image
+            id="portrait"
+            className="portrait"
+            src="/siyam.jpg"
+            alt={`${site.name}, wearing a navy suit and a blue striped tie`}
+            width={472}
+            height={591}
+            preload
+            fetchPriority="high"
+            sizes="(max-width: 800px) 66vw, 400px"
+          />
+        </div>
+        <Ribbon anchorId="portrait" />
+      </section>
+
+      <section className="products" id="work" data-progress="enter">
+        <div className="wrap">
+          <h2>Two live products, with Java and Spring Boot underneath</h2>
+          <Stage projects={products} light />
+        </div>
+      </section>
+
+      <section className="care wrap">
+        <h2>Software for the paperwork side of healthcare</h2>
+        <Stage projects={healthcare} />
+      </section>
+
+      <section className="api">
+        <div className="wrap">
+          <div className="api-head">
+            <h2>Every account gets an ID you can read out loud</h2>
+            <div>
+              <p>
+                My university management API numbers students, faculty and admins like
+                this. The same logic is running here in your browser, so create a few.
+              </p>
+              <p className="actions">
+                <Link className="textlink" href={`/work/${universityApi.slug}`}>
+                  Read about the API
+                </Link>
+              </p>
+            </div>
+          </div>
+          <IdMaker />
+        </div>
+      </section>
+
+      <section className="wrap more">
+        <h2>Smaller builds</h2>
+        <Builds />
+      </section>
+
+      <section className="practice">
+        <div className="wrap practice-grid">
+          <div>
+            <h2>122 solutions in C++</h2>
+            <p>
+              I practise on Codeforces, Dimik OJ and LightOJ, and keep every solution on
+              GitHub. The sorts here are the three from my notes. Pick one and watch how
+              differently they get to the same place.
+            </p>
+            <ul className="judges">
+              <li>
+                <a href={`${site.github}/codeforces-contest-solution`}>Codeforces</a>
+                <span>93</span>
+              </li>
+              <li>
+                <a href={`${site.github}/dimikoj-solution`}>Dimik OJ</a>
+                <span>22</span>
+              </li>
+              <li>
+                <a href={`${site.github}/lightOJ_solution`}>LightOJ</a>
+                <span>7</span>
+              </li>
+            </ul>
+          </div>
+          <Sorter />
+        </div>
+      </section>
+
+      <section className="wrap about" id="about">
+        <h2>How I got here</h2>
+        <ol className="path">
+          {path.map((step) => (
+            <li key={step.when} data-progress="focus">
+              <span className="when">{step.when}</span>
+              <span className="what">{step.what}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Contact />
+    </main>
+  );
+}
