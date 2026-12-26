@@ -618,6 +618,9 @@ fieldset .segments {
 .about {
   padding-block: 8rem;
 }
+.about .lede {
+  margin-top: 1.5rem;
+}
 .path {
   margin-top: 3rem;
 }

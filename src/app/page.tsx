@@ -30,8 +30,8 @@ export default function Home() {
             <Stretch as="h1" lines={["I just like", "to build", "things."]} />
             <p className="lede">
               I&rsquo;m {site.name}, a software engineer at {site.company} in Dhaka. My
-              projects include insurance forms, clinic dashboards, doctor booking and
-              TypeScript APIs.
+              projects include insurance forms, clinic dashboards and doctor booking, and
+              I write back ends in TypeScript and in Java with Spring Boot.
             </p>
             <p className="actions">
               <a className="button" href="#work">
@@ -153,6 +153,10 @@ export default function Home() {
 
       <section className="wrap about" id="about">
         <h2>How I got here</h2>
+        <p className="lede">
+          I&rsquo;ve also worked on <strong>SureDeal4u</strong> and <strong>Vabgari</strong>.
+          My back-end tools are Java and Spring Boot, plus Node.js and Express.
+        </p>
         <ol className="path">
           {path.map((step) => (
             <li key={step.when} data-progress="focus">
