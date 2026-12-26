@@ -9,10 +9,7 @@ export const site = {
   email: "yakubalisiyam@gmail.com",
   /** Add a file to /public (for example "/resume.pdf") and a résumé link appears. */
   resume: "",
-  url: process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://yakubsiyam.vercel.app",
   description:
     "Full-stack software engineer in Dhaka. Java, Spring Boot, TypeScript and Next.js, from API to interface.",
 };

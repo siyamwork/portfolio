@@ -21,7 +21,7 @@ npm run lint
 
 Project screenshots live in `public/work`, the portrait in `public/siyam.jpg`.
 
-On Vercel the site address is picked up automatically. Elsewhere, or with a custom
-domain, set `NEXT_PUBLIC_SITE_URL`.
+Live at https://yakubsiyam.vercel.app. If the address changes, update `url` in
+`src/lib/site.ts` or set `NEXT_PUBLIC_SITE_URL`.
 
 All motion respects the visitor's reduced-motion setting.
