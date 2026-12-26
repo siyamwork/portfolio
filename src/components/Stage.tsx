@@ -28,14 +28,21 @@ export function Stage({ projects, light = false }: { projects: Project[]; light?
           <article id={p.slug} style={{ "--row": i + 1 } as CSSProperties}>
             <h3>{p.name}</h3>
             <p>{p.summary}</p>
-            <p className="stack">{p.stack.join(", ")}</p>
+            {p.highlights && (
+              <ul className="points">
+                {p.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            )}
+            <p className="stack">Built with {p.stack.join(", ")}</p>
             <p className="actions">
               <Link className={light ? "button light" : "button"} href={`/work/${p.slug}`}>
-                Read more<span className="sr-only"> about {p.name}</span>
+                See details<span className="sr-only"> of {p.name}</span>
               </Link>
               {p.live && (
                 <a className="textlink" href={p.live}>
-                  Open it<span className="sr-only">: {p.name}</span>
+                  Visit the site<span className="sr-only">: {p.name}</span>
                 </a>
               )}
             </p>

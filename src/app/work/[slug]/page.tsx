@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { Contact } from "@/components/Contact";
 import { IdMaker } from "@/components/IdMaker";
-import { projects, universityApi } from "@/lib/projects";
+import { projects, universityApiSlug } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: Props) {
             </ViewTransition>
           </figure>
         ) : (
-          project.slug === universityApi.slug && (
+          project.slug === universityApiSlug && (
             <div className="api">
               <div className="wrap">
                 <IdMaker />

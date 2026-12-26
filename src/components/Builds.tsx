@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { builds } from "@/lib/projects";
 
@@ -47,27 +48,30 @@ export function Builds() {
       <ul>
         {builds.map((b, i) => (
           <li key={b.name} onPointerEnter={() => setActive(i)}>
-            <a href={b.href} target="_blank" rel="noreferrer">
+            <Link href={b.href}>
               <span className="b-name">{b.name}</span>
               <span className="b-what">{b.what}</span>
               <span className="b-year">{b.year}</span>
               <span className="b-link">{b.linkText}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
-      <div className="floater" ref={floater} data-on={active >= 0 || undefined} aria-hidden="true">
-        {builds.map((b, i) => (
-          <Image
-            key={b.name}
-            src={b.preview}
-            alt=""
-            width={900}
-            height={563}
-            sizes="380px"
-            data-on={i === active || undefined}
-          />
-        ))}
+      <div className="floater" ref={floater} data-on={(active >= 0 && !!builds[active].preview) || undefined} aria-hidden="true">
+        {builds.map(
+          (b, i) =>
+            b.preview && (
+              <Image
+                key={b.name}
+                src={b.preview}
+                alt=""
+                width={900}
+                height={563}
+                sizes="380px"
+                data-on={i === active || undefined}
+              />
+            ),
+        )}
       </div>
     </div>
   );

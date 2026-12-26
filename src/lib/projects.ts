@@ -5,6 +5,8 @@ export type Project = {
   name: string;
   year: string;
   summary: string;
+  /** Three short points shown on the home page for featured projects. */
+  highlights?: string[];
   stack: string[];
   shots: Shot[];
   live?: string;
@@ -17,11 +19,58 @@ const gh = (repo: string) => `https://github.com/yakubsiyam/${repo}`;
 
 export const projects: Project[] = [
   {
+    slug: "suredeal4u",
+    name: "SureDeal4u",
+    year: "2026",
+    summary:
+      "An online store for Bangladesh, with coupons, cash on delivery and order tracking from checkout to the door.",
+    highlights: [
+      "Search, filters, wishlist and coupons for shoppers",
+      "Order tracking from checkout to delivery",
+      "Separate access for customers, staff, riders and admins",
+    ],
+    stack: ["Java", "Spring Boot", "Next.js"],
+    shots: [
+      {
+        src: "/work/suredeal.webp",
+        alt: "SureDeal4u home page with the headline Real deals you can be sure of",
+      },
+      {
+        src: "/work/suredeal-products.webp",
+        alt: "Electronics category with filters on the left and a grid of phones and headphones",
+      },
+    ],
+    live: "https://suredeal4u.vercel.app/",
+    sections: [
+      {
+        heading: "Finding the right thing",
+        body: "Shoppers can search, browse by category, or narrow the catalog by type, brand, price, rating and stock. They can also save products to a wishlist and compare similar ones side by side.",
+      },
+      {
+        heading: "One order, four roles",
+        body: "Customers order and follow the parcel with an order code. Staff work the order desk, riders handle deliveries, and admins have full access. Each role has a demo account on the sign-in page.",
+      },
+      {
+        heading: "How it fits together",
+        body: "A Next.js storefront talks to a Spring Boot API, which handles the catalog, offers and orders, and keeps everything private behind sign-in.",
+      },
+    ],
+    facts: [
+      { label: "Roles", value: "Customer, staff, rider, admin" },
+      { label: "Payment", value: "Cash on delivery" },
+    ],
+  },
+  {
     slug: "vangari",
     name: "Vangari",
     year: "2026",
     summary:
       "A marketplace for selling household and factory scrap in Bangladesh. Sellers list it, companies make offers, and the one they choose comes to collect.",
+    highlights: [
+      "Sellers see an estimated price before they list",
+      "Companies compete with offers for each item",
+      "The sale closes only when the seller confirms weight and payment",
+    ],
     stack: ["Java", "Spring Boot", "Next.js"],
     shots: [
       {
@@ -55,77 +104,6 @@ export const projects: Project[] = [
     facts: [
       { label: "Roles", value: "Seller, company, admin" },
       { label: "Languages", value: "Bangla and English" },
-    ],
-  },
-  {
-    slug: "suredeal4u",
-    name: "SureDeal4u",
-    year: "2026",
-    summary:
-      "An online store for Bangladesh, with coupons, cash on delivery and order tracking from checkout to the door.",
-    stack: ["Java", "Spring Boot", "Next.js"],
-    shots: [
-      {
-        src: "/work/suredeal.webp",
-        alt: "SureDeal4u home page with the headline Real deals you can be sure of",
-      },
-      {
-        src: "/work/suredeal-products.webp",
-        alt: "Electronics category with filters on the left and a grid of phones and headphones",
-      },
-    ],
-    live: "https://suredeal4u.vercel.app/",
-    sections: [
-      {
-        heading: "Finding the right thing",
-        body: "Shoppers can search, browse by category, or narrow the catalog by type, brand, price, rating and stock. They can also save products to a wishlist and compare similar ones side by side.",
-      },
-      {
-        heading: "One order, four roles",
-        body: "Customers order and follow the parcel with an order code. Staff work the order desk, riders handle deliveries, and admins have full access. Each role has a demo account on the sign-in page.",
-      },
-      {
-        heading: "How it fits together",
-        body: "A Next.js storefront talks to a Spring Boot API, which handles the catalog, offers and orders, and keeps everything private behind sign-in.",
-      },
-    ],
-    facts: [
-      { label: "Roles", value: "Customer, staff, rider, admin" },
-      { label: "Payment", value: "Cash on delivery" },
-    ],
-  },
-  {
-    slug: "therapy-center-dashboard",
-    name: "Therapy center dashboard",
-    year: "2022",
-    summary:
-      "Billing, sessions and staff for a behavioral therapy center on one screen, with a companion table for batching claims.",
-    stack: ["React", "Chart.js", "React Table", "Bootstrap"],
-    shots: [
-      {
-        src: "/work/dashboard.webp",
-        alt: "Dashboard with patient, staff, session and claim totals above three billing charts and report tables",
-      },
-      {
-        src: "/work/claims.webp",
-        alt: "Claims table listing patients, therapists, amounts, dates and countries with a filter on each column",
-      },
-    ],
-    live: "https://admin-dashboard-task.netlify.app/",
-    code: gh("admin-dashboard"),
-    sections: [
-      {
-        heading: "The dashboard",
-        body: "Totals sit at the top, three charts compare billed, charged and paid amounts, and the tables below count what needs attention: expiring authorizations, missing credentials, follow-ups. It runs on sample data.",
-      },
-      {
-        heading: "The claims table",
-        body: "A second app handles batching. Each choice reveals the next, from sort order to patient to date, and then the claims appear in a table that sorts and filters on every column.",
-      },
-    ],
-    facts: [
-      { label: "Apps", value: "2, linked together" },
-      { label: "Data", value: "Sample data" },
     ],
   },
   {
@@ -196,24 +174,38 @@ export const projects: Project[] = [
   },
 ];
 
-export const products = projects.slice(0, 2);
-export const healthcare = projects.slice(2, 4);
-export const universityApi = projects[4];
+export const featured = projects.filter((p) => p.highlights);
+export const universityApiSlug = "university-management-api";
 
 export type Build = {
   name: string;
   year: string;
   what: string;
   href: string;
-  linkText: "Live site" | "Source";
-  preview: string;
+  linkText: "Details" | "Live site" | "Source";
+  preview?: string;
 };
 
 export const builds: Build[] = [
   {
+    name: "Digital Healthcare",
+    year: "2022",
+    what: "Patients request appointments, doctors see who has booked. React, Express, MongoDB.",
+    href: "/work/digital-healthcare",
+    linkText: "Details",
+    preview: "/work/doctors.webp",
+  },
+  {
+    name: "University management API",
+    year: "2023",
+    what: "Accounts and records for students, faculty and admins. TypeScript, Express, MongoDB.",
+    href: "/work/university-management-api",
+    linkText: "Details",
+  },
+  {
     name: "Book Catalog",
     year: "2023",
-    what: "Search, review and save books. TypeScript on both ends.",
+    what: "Search, review and save books. React, Redux Toolkit, Express.",
     href: gh("book-catalog-client"),
     linkText: "Source",
     preview: "/work/book.webp",
@@ -221,7 +213,7 @@ export const builds: Build[] = [
   {
     name: "Covid Care",
     year: "2021",
-    what: "Guidelines, services and doctors behind a Firebase sign-in.",
+    what: "Covid guidelines, services and doctors. React, Firebase.",
     href: "https://covid-care-30833.web.app/",
     linkText: "Live site",
     preview: "/work/covid.webp",
@@ -229,7 +221,7 @@ export const builds: Build[] = [
   {
     name: "Ghurbo",
     year: "2021",
-    what: "Travel destinations with a cart and an admin panel.",
+    what: "Travel booking with a cart and an admin panel. React, Express, MongoDB.",
     href: gh("ghurbo-client"),
     linkText: "Source",
     preview: "/work/ghurbo.webp",
@@ -237,7 +229,7 @@ export const builds: Build[] = [
   {
     name: "Light House",
     year: "2021",
-    what: "A lamp shop with reviews and order management.",
+    what: "A lamp shop with reviews and order management. React, Express, MongoDB.",
     href: gh("light-house-client"),
     linkText: "Source",
     preview: "/work/light.webp",

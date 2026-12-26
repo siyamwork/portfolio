@@ -1,21 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Builds } from "@/components/Builds";
 import { Contact } from "@/components/Contact";
-import { IdMaker } from "@/components/IdMaker";
 import { Ribbon } from "@/components/Ribbon";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Sorter } from "@/components/Sorter";
 import { Stage } from "@/components/Stage";
 import { Stretch } from "@/components/Stretch";
-import { healthcare, products, universityApi } from "@/lib/projects";
+import { featured } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 const experience = [
   { when: "Now", what: `Software engineer at ${site.company}.` },
-  { when: "2026", what: "Built Vangari and SureDeal4u with Java, Spring Boot and Next.js." },
+  { when: "2026", what: "Built SureDeal4u and Vangari with Java, Spring Boot and Next.js." },
   { when: "2023", what: "Moved to TypeScript on both ends, with Redux Toolkit and Next.js." },
-  { when: "2022", what: "Healthcare interfaces in React, and C++ problem solving." },
+  { when: "2022", what: "A doctor booking site in React and Express, and C++ problem solving." },
   { when: "2021", what: "JavaScript, React, Firebase, Express and MongoDB." },
   { when: "2020", what: "First websites, in HTML and CSS." },
 ];
@@ -58,7 +56,7 @@ export default function Home() {
             </p>
             <p className="actions">
               <a className="button" href="#work">
-                See the work
+                See my projects
               </a>
               <a className="textlink" href={`mailto:${site.email}`}>
                 Email me
@@ -82,43 +80,18 @@ export default function Home() {
 
       <section className="products" id="work" data-progress="enter">
         <div className="wrap">
-          <h2>Two live products, with Java and Spring Boot underneath</h2>
-          <Stage projects={products} light />
-        </div>
-      </section>
-
-      <section className="care wrap">
-        <h2>Tools for clinics and their patients</h2>
-        <Stage projects={healthcare} />
-      </section>
-
-      <section className="api">
-        <div className="wrap">
-          <div className="api-head">
-            <h2>Every account gets an ID you can read out loud</h2>
-            <div>
-              <p>
-                My university management API numbers students, faculty and admins like
-                this. The same logic is running here in your browser, so create a few.
-              </p>
-              <p className="actions">
-                <Link className="textlink" href={`/work/${universityApi.slug}`}>
-                  Read about the API
-                </Link>
-              </p>
-            </div>
-          </div>
-          <IdMaker />
+          <h2>Featured projects</h2>
+          <Stage projects={featured} light />
         </div>
       </section>
 
       <section className="wrap more">
-        <h2>Smaller builds</h2>
+        <h2>More projects</h2>
         <Builds />
       </section>
 
       <section className="wrap skills" id="skills">
-        <h2>What I work with</h2>
+        <h2>Skills</h2>
         <dl>
           {skills.map((s) => (
             <div key={s.area}>
@@ -132,11 +105,10 @@ export default function Home() {
       <section className="practice">
         <div className="wrap practice-grid">
           <div>
-            <h2>122 solutions in C++</h2>
+            <h2>Problem solving</h2>
             <p>
-              I practise on Codeforces, Dimik OJ and LightOJ, and keep every solution on
-              GitHub. The sorts here are the three from my notes. Pick one and watch how
-              differently they get to the same place.
+              I&rsquo;ve solved 122 problems in C++ on three practice sites, and every solution
+              is on GitHub. Pick a sorting method to watch it work.
             </p>
             <ul className="judges">
               <li>
@@ -157,7 +129,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap about" id="about">
+      <section className="wrap about" id="experience">
         <h2>Experience</h2>
         <ol className="path">
           {experience.map((step) => (

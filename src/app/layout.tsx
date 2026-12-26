@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import Link from "next/link";
+import { Nav } from "@/components/Nav";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -23,15 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <header className="site-header wrap">
-          <Link href="/" className="brand">
-            {site.name}
-          </Link>
-          <nav aria-label="Main">
-            <Link href="/#work">Work</Link>
-            <Link href="/#about">About</Link>
-            <Link href="/#contact">Contact</Link>
-          </nav>
+        <header className="site-header">
+          <div className="wrap">
+            <Link href="/" className="brand">
+              {site.name}
+            </Link>
+            <Nav />
+          </div>
         </header>
         {children}
       </body>
