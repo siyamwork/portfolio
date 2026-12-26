@@ -51,9 +51,9 @@ export default function ResumePage() {
               <article key={j.company}>
                 <h3 className="resume-row">
                   <span>
-                    {j.title}, {j.company}
+                    {[j.title, j.company, j.place].filter(Boolean).join(", ")}
                   </span>
-                  <span className="muted">{j.when}</span>
+                  {j.when && <span className="muted">{j.when}</span>}
                 </h3>
                 {j.points && (
                   <ul>

@@ -14,8 +14,16 @@ export const solved = [
 ];
 export const solvedTotal = solved.reduce((sum, s) => sum + s.count, 0);
 
-export const jobs: { title: string; company: string; when: string; points?: string[] }[] = [
+export const jobs: {
+  title: string;
+  company: string;
+  place?: string;
+  /** Leave out when the dates aren't known; nothing is shown in their place. */
+  when?: string;
+  points?: string[];
+}[] = [
   { title: "Software engineer", company: site.company, when: "Present" },
+  { title: "JavaScript full-stack developer", company: "Waiterio LLC", place: "London" },
 ];
 
 /** Leave empty to hide the section. */

@@ -700,8 +700,27 @@ fieldset .segments {
 .about .lede {
   margin-top: 1.5rem;
 }
+.jobs {
+  margin-top: 2.5rem;
+  border-top: 2px solid var(--ink);
+}
+.jobs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 10rem;
+  gap: 0.25rem 3rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.jobs .muted {
+  text-align: right;
+  color: var(--muted);
+}
+.path-title {
+  margin-top: 5rem;
+}
 .path {
-  margin-top: 3rem;
+  margin-top: 1.5rem;
 }
 .path li {
   display: grid;
@@ -1040,6 +1059,7 @@ fieldset .segments {
 }
 @media (max-width: 560px) {
   .flow ol,
+  .jobs li,
   .resume-part {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1154,5 +1174,11 @@ fieldset .segments {
 @media (max-width: 560px) {
   :root {
     --ribbon-x: 0.62;
+  }
+}
+
+@media (max-width: 560px) {
+  .jobs .muted {
+    text-align: left;
   }
 }

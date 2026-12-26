@@ -9,13 +9,12 @@ import { Sorter } from "@/components/Sorter";
 import { Stage } from "@/components/Stage";
 import { Stretch } from "@/components/Stretch";
 import { featured } from "@/lib/projects";
-import { skills, solved, solvedTotal } from "@/lib/resume";
+import { jobs, skills, solved, solvedTotal } from "@/lib/resume";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const experience = [
-  { when: "Now", what: `Software engineer at ${site.company}.` },
   { when: "2026", what: "Built SureDeal4u and Vangari with Java, Spring Boot and Next.js." },
   { when: "2023", what: "Moved to TypeScript on both ends, with Redux Toolkit and Next.js." },
   { when: "2022", what: "A doctor booking site in React and Express, and C++ problem solving." },
@@ -126,6 +125,16 @@ export default function Home() {
 
       <section className="wrap about" id="experience">
         <h2>Experience</h2>
+        <ul className="jobs">
+          {jobs.map((j) => (
+            <li key={j.company}>
+              <h3>{j.title}</h3>
+              <p>{[j.company, j.place].filter(Boolean).join(", ")}</p>
+              {j.when && <p className="muted">{j.when}</p>}
+            </li>
+          ))}
+        </ul>
+        <h3 className="path-title">Year by year</h3>
         <ol className="path">
           {experience.map((step) => (
             <li key={step.when} data-progress="focus">
